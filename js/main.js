@@ -67,6 +67,24 @@
     if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); }
   });
 
+  // Menu compacto automático: evita sobreposição em qualquer largura/tamanho de letra
+  var header = document.querySelector('.site-header');
+  var inner = document.querySelector('.header-inner');
+  var brand = document.querySelector('.brand');
+  function checkNav() {
+    header.classList.remove('compact');
+    var needed = brand.offsetWidth + nav.scrollWidth + 40;
+    if (needed > inner.clientWidth) header.classList.add('compact');
+    else closeMenu();
+  }
+  window.addEventListener('resize', checkNav);
+  window.addEventListener('load', checkNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkNav);
+  ['font-inc', 'font-dec', 'font-reset'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', checkNav);
+  });
+  checkNav();
+
   // Ano no rodapé
   document.getElementById('ano').textContent = new Date().getFullYear();
 })();
