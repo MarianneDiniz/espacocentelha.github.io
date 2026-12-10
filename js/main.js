@@ -5,7 +5,7 @@
   /* ===== CONFIGURAÇÃO =====
      Troque pelo número oficial do WhatsApp: 55 + DDD + número, só dígitos.
      Exemplo: '5583999998888' */
-  var WHATSAPP_NUMERO = '5583999999999';
+  var WHATSAPP_NUMERO = '5583996196424';
   var MSG_PADRAO = 'Olá! Vim pelo site e gostaria de mais informações sobre o Espaço Centelha.';
 
   // Links de WhatsApp
